@@ -95,3 +95,20 @@ after every rebase and whenever `.reference/FETCHED` names a commit other than H
   to install a bundle where `grep -rl __llvm_prf` finds anything.
 - Signing must stay Developer ID `NZNV266K59`: Accessibility and Input Monitoring are pinned
   to it. A differently signed build loses both grants and with them every hotkey.
+
+## Handoff
+
+**State (2026-11-18).** Fork is dormant by the owner's decision (see "Status: dormant").
+`main` = upstream `23e387e2` (2026-07-08, unchanged since) + 5 fork commits; the last one
+(`f30e0f28`) is local only — the weekly job will push it the next time upstream moves.
+Installed build `1.1.1-20261025.21492aa`, notarized, Accessibility granted, running on
+macOS 27.0.1. The job has been a no-op since 2026-11-01.
+
+**Next steps.** None unless the owner hits a breakage. Then: reproduce, check `.reference/`,
+patch on `main` per the checklist, release only with the owner's ok.
+
+**Open, owner's call.** Researched 2026-10-02, never started: `hs.window.filter` slowness
+(#3712/#3574/#3891 — AX calls per app on the main thread, name-only skip list) as an upstream
+PR candidate; input lag from `hs.execute("chmod …")` on every flush in
+`dotfiles/hammerspoon/input_logger.lua:144` (unmeasured). `fix/xcode26-warnings` is ready
+as a PR; nothing was sent upstream.
