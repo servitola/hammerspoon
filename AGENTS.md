@@ -17,6 +17,21 @@ and resetting `main` — so commit work before Sunday 06:30; the job skips a run
 tree is dirty or `HEAD` is not `main`, and says so in the «⏱ Cron (Mac)» topic. A new
 patch goes onto `main` here, then `git push origin main --force-with-lease`.
 
+## Status: dormant (owner's decision, 2026-11-18)
+
+Functionally `main` equals the official 1.1.1: the only unreleased upstream commit is the
+`hs.urlevent.bind` case fix, which the owner's config does not use (LinkRouter goes through
+`httpCallback` / `setDefaultHandler`). The fork is kept as a ready pipeline, not as a place
+for proactive work — upstream has merged nothing since 2026-07-08.
+
+- Patch only a breakage the owner actually hits. Nothing preventive, nothing because an
+  issue looks bad.
+- Watched, not fixed: #3900 (macOS 27 aborts on exceptions reported from the Spotlight
+  overlay inside `hs.webview`). The config has seven `hs.webview` users, yet no crash in 16
+  days of uptime on 27.0.1. The first real crash makes it a same-day fix.
+- Not going back to the official cask: the owner declined (it would also cost a re-grant
+  of Accessibility and Input Monitoring, which are pinned to our team ID).
+
 ## The rule: verify against the reference, not from memory
 
 Nothing about Hammerspoon's API, behaviour or build is answered from memory. Before a
